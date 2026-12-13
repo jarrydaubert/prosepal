@@ -8,7 +8,7 @@ argument-hint: [scope]
 Run a read-only review of the named app, backend, configuration or subsystem.
 MUST NOT change code or external state.
 
-Read AGENTS.md, docs/BACKLOG.md, docs/ARCHITECTURE.md and the relevant
+Read AGENTS.md, the ProsePal iOS Linear project, docs/ARCHITECTURE.md and the relevant
 CONFIGURATION/RUNBOOK procedure. Source/tests establish exact implemented controls.
 Report only new, regressed or still-unmitigated risks; preserve sound audited boundaries.
 

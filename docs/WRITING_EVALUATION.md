@@ -1,7 +1,7 @@
 # Writing evaluation
 
 Operational review protocol, not a product implementation ledger or runtime
-moderation policy. [BACKLOG](BACKLOG.md) owns W-2/Q-1/W-8 scope and candidate count.
+moderation policy. [ProsePal iOS in Linear](https://linear.app/jgf-projects/project/prosepal-ios-300804eeeb06) owns W-2/Q-1/W-8 scope and candidate count.
 
 ## Run and record
 

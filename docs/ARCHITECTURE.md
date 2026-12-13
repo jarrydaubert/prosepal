@@ -1,6 +1,6 @@
 # Architecture boundaries
 
-SOURCE OF TRUTH for exact behaviour: source/tests. [BACKLOG](BACKLOG.md) owns
+SOURCE OF TRUTH for exact behaviour: source/tests. [ProsePal iOS in Linear](https://linear.app/jgf-projects/project/prosepal-ios-300804eeeb06) owns
 known defects and intended changes; this file records structural boundaries.
 
 ## Application and dependencies

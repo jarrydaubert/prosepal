@@ -138,7 +138,7 @@ and compare before any approved redeploy. `NXDOMAIN`/`Code=-1003`: check
 
 ## Archive, TestFlight and submission
 
-1. Resolve or explicitly disposition the candidate's mandatory BACKLOG gates.
+1. Resolve or explicitly disposition the candidate's mandatory Linear gates.
    Select the intended archive target/public config; promotion requires approval.
 2. Run relevant local gates, full simulator UI acceptance and direct StoreKit:
    `./scripts/run_storekit_release_gate.sh`. To retain its xcresult, supply a
@@ -183,7 +183,7 @@ public policy/support/EULA and App Store privacy/commercial metadata before prom
 Never claim destination/send success from opening/cancelling the share chooser.
 
 Stop promotion on a failed/blocked/skipped required gate; record the gap in
-BACKLOG, fix and rerun the affected gate. Rollback is a deliberate candidate stop
+Linear, fix and rerun the affected gate. Rollback is a deliberate candidate stop
 or approved replacement release; Git's Flutter archive is context, not authority
 to recreate its sources or mutate its services.
 
@@ -212,4 +212,4 @@ Missing secrets: configure the target environment; 401/403: check rotated public
 key; 404: inspect migration application; DNS/timeout/5xx: check project activity.
 Re-run the workflow after an approved fix and check both jobs and scheduled-run
 history; missing runs are not success. Before launch, move live production to a
-non-pausing paid plan and retire this temporary control; see BACKLOG.
+non-pausing paid plan and retire this temporary control; see Linear.
