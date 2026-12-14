@@ -15,21 +15,31 @@ and their approval. Read only contracts relevant to the task.
 
 ## Change discipline
 
-- Work is ready when the Linear item records current evidence, the smallest
-  approved outcome, acceptance checks and any resolved prerequisites. Confirm
-  these before editing and take one coherent slice at a time. Consider deletion
-  or no change.
-- Run relevant checks and get independent review. Close the issue after an
-  owner-approved merge or an independently verified no-change disposition. Link
-  the evidence and update affected dependencies. Keep release evidence and
-  approval with the gates that require them.
+- Every feature, abstraction, dependency, test and process must justify its
+  cost through user value, risk reduction or a concrete requirement. Establish
+  product value before investing in architecture. Prefer reuse, deletion and
+  simplification. A justified no-change decision is valid.
+- **Ready.** Confirm current evidence, a bounded outcome, observable acceptance
+  and satisfied prerequisites. Get an independent challenge of the evidence,
+  assumptions and plan in a separate review context. Resolve material objections
+  and obtain explicit maintainer scope approval before editing. A short note in
+  the existing issue or authorising discussion is enough.
+- **Implementation.** Own the outcome within approved scope. Make routine
+  decisions, trace affected paths and state ownership, and fix in-scope
+  failures autonomously. Revisit the challenge and approval for material scope
+  changes.
+- **Done.** Verify the agreed outcome and get independent review of the final
+  substantive changes. Resolve material findings and stop for maintainer merge
+  approval. After the approved merge, verify the merged revision against
+  acceptance, link the PR evidence and reconcile Linear status and affected
+  dependencies. An independently verified no-change decision can close the
+  issue. Keep release evidence and approval with the gates that require them.
 
 - MUST fetch and start from current `origin/main` unless the task names another base.
 - Preserve others' working-tree changes. Keep one coherent change per branch/PR.
 - MUST NOT expand scope into adjacent cleanup, redesign, upgrades or renaming.
 - Preserve state ownership and dependency direction unless the task or Linear issue
   explicitly changes them or a demonstrated reliability/security need requires it.
-- Prefer deletion and small reviewable slices over new machinery or big rewrites.
 - MUST NOT create parallel auth, entitlement, generation, navigation, persistence
   or draft owners. New abstractions need a demonstrated ownership/substitution need.
 - Preserve visible behaviour and accessibility identifiers unless explicitly changed.
@@ -60,6 +70,10 @@ and their approval. Read only contracts relevant to the task.
 
 ## Validation and handoff
 
+Match review depth and verification to risk. Check consequential expectations
+against contracts or invariants independent of the implementation. Exercise
+affected paths and failures for changes to writing, privacy, payments, user data
+or release controls. Routine docs need a brief review and relevant repo checks.
 MUST run every relevant category in [RUNBOOK](docs/RUNBOOK.md#validation).
 For documentation/instruction/script changes, run from the repository root:
 
