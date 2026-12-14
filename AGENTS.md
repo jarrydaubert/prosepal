@@ -10,25 +10,24 @@
 6. [RUNBOOK](docs/RUNBOOK.md) and [CONFIGURATION](docs/CONFIGURATION.md): operations.
 7. Git history: consult only when historical context is needed.
 
-Source/tests say what exists; Linear says what is wrong, unresolved or intended
-to change. MUST NOT use old prose to override a newer backlog decision or treat
-an intended change as implemented. Read only contracts relevant to the task.
+Source and tests describe implemented behaviour. Linear records intended changes
+and their approval. Read only contracts relevant to the task.
 
 ## Change discipline
 
-- Establish the current evidence and the intended user outcome before edits. Check
-  the Linear item's readiness, dependencies, acceptance and scope; recommend the
-  smallest justified change, including deletion or no change. Do not start
-  speculative work merely because it is in the backlog.
-- The implementation agent owns the outcome, not a prescribed sequence of steps.
-  Independent review and relevant verification precede owner merge/release approval.
-  Reconcile the Linear item and affected dependencies after merge; do not claim
-  completion from source presence, passing unrelated tests or self-sign-off.
+- Work is ready when the Linear item records current evidence, the smallest
+  approved outcome, acceptance checks and any resolved prerequisites. Confirm
+  these before editing and take one coherent slice at a time. Consider deletion
+  or no change.
+- Run relevant checks and get independent review. Close the issue after an
+  owner-approved merge or an independently verified no-change disposition. Link
+  the evidence and update affected dependencies. Keep release evidence and
+  approval with the gates that require them.
 
 - MUST fetch and start from current `origin/main` unless the task names another base.
 - Preserve others' working-tree changes. Keep one coherent change per branch/PR.
 - MUST NOT expand scope into adjacent cleanup, redesign, upgrades or renaming.
-- Preserve state ownership and dependency direction unless the task/backlog
+- Preserve state ownership and dependency direction unless the task or Linear issue
   explicitly changes them or a demonstrated reliability/security need requires it.
 - Prefer deletion and small reviewable slices over new machinery or big rewrites.
 - MUST NOT create parallel auth, entitlement, generation, navigation, persistence
@@ -48,7 +47,8 @@ an intended change as implemented. Read only contracts relevant to the task.
 - MUST NOT log, commit or expose secrets, tokens, receipts, credentials or user writing.
 - MUST NOT send privileged/provider credentials into the app or shared schemes.
 - MUST verify current official Apple availability/constraints before adopting
-  platform/runtime APIs; record scope-changing findings in Linear or a retained contract.
+  platform/runtime APIs. Record scope-changing findings in Linear and reflect
+  approved, durable decisions in the relevant repository contract.
 - Unresolved work, decisions and delivery state belong only in Linear. Git records
   implementation history; retain sensitive evidence privately. Do not duplicate
   the backlog in Markdown. If Linear is unavailable, report the blocker rather

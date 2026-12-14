@@ -24,8 +24,8 @@ for source in sorted(files):
     content = source.read_text()
     if source == Path('docs/BACKLOG.md'):
         for number, line in enumerate(content.splitlines(), 1):
-            if re.match(r'^\s*-\s*\[[xX]\]', line):
-                errors.append(f'{source}:{number}: completed checkbox belongs outside the backlog')
+            if re.match(r'^\s*(?:[-+*]|\d+[.)])\s+\[[ xX]\]', line):
+                errors.append(f'{source.as_posix()}:{number}: track delivery work in Linear')
     targets = re.findall(r'\[[^\]\n]*\]\(([^)\n]+)\)', content)
     if source.parts[0] == 'design-system':
         targets.extend(re.findall(r'''\b(?:href|src)\s*=\s*["']([^"']+)["']''', content, re.I))

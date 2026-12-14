@@ -24,8 +24,6 @@ Agents start with [AGENTS.md](AGENTS.md). Source/tests describe implementation;
 - **Privacy claims follow the actual route.** On-device writing is preferred;
   online processing needs truthful permission and provenance, never a route label.
 
-Open questions and unresolved decisions live only in [ProsePal iOS in Linear](https://linear.app/jgf-projects/project/prosepal-ios-300804eeeb06).
-
 Local build (macOS, Xcode with iOS 26 SDK and Swift 6.2 or later):
 
 ```bash

@@ -16,7 +16,7 @@ class ValidateDocsTests(unittest.TestCase):
         for name in ('AGENTS.md', 'CLAUDE.md', 'README.md', 'SECURITY.md',
                      'prosepal-ios/README.md', 'supabase/README.md', 'design-system/readme.md'):
             self.write(name, '')
-        self.write('docs/BACKLOG.md', '- [ ] Unresolved work\n')
+        self.write('docs/BACKLOG.md', '# Delivery backlog\n\nSee Linear.\n')
 
     def write(self, name, content):
         path = self.root / name
@@ -27,13 +27,13 @@ class ValidateDocsTests(unittest.TestCase):
         return subprocess.run(['bash', 'scripts/validate_docs.sh'], cwd=self.root,
                               capture_output=True, text=True, timeout=5)
 
-    def test_completed_backlog_entries_fail(self):
-        for marker in ('x', 'X'):
-            with self.subTest(marker=marker):
-                self.write('docs/BACKLOG.md', f'- [ ] Open\n  - [{marker}] Completed\n')
+    def test_backlog_task_lists_fail(self):
+        for entry in ('- [ ] Open', '  * [x] Completed', '1. [X] Completed'):
+            with self.subTest(entry=entry):
+                self.write('docs/BACKLOG.md', f'# Delivery backlog\n{entry}\n')
                 result = self.run_validator()
                 self.assertNotEqual(result.returncode, 0)
-                self.assertIn('docs/BACKLOG.md:2: completed checkbox', result.stderr)
+                self.assertIn('docs/BACKLOG.md:2: track delivery work in Linear', result.stderr)
 
     def test_valid_recursive_links_pass_without_index_or_manifest(self):
         self.write('design-system/assets/example file.svg', '<svg/>')

@@ -31,8 +31,6 @@ Optional system entry points ship only when qualified without weakening the core
 
 ## Open decisions — do not infer settled scope
 
-[ProsePal iOS in Linear](https://linear.app/jgf-projects/project/prosepal-ios-300804eeeb06) owns one-versus-three result behaviour (W-2/W-3), modern
-online/provider architecture and custom quality machinery (W-8), whether the
-existing crisis/helpline subsystem should remain (W-9), and purchase-before-sign-in
-behaviour (G-4). This contract does not resolve them. Existing code is not approval
-of its design; amend this contract when those decisions settle durable scope.
+See [ProsePal iOS in Linear](https://linear.app/jgf-projects/project/prosepal-ios-300804eeeb06)
+for open product decisions. Amend this contract when an approved decision settles
+durable scope.
