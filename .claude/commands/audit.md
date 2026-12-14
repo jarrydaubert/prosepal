@@ -8,8 +8,8 @@ argument-hint: [target]
 Run a read-only, risk-first audit of the named app/backend/system/file.
 MUST NOT change code or external state.
 
-Read AGENTS.md, docs/BACKLOG.md and the relevant PRODUCT/ARCHITECTURE boundaries.
-Source/tests establish implementation; BACKLOG can reopen its design. Do not
+Read AGENTS.md, the ProsePal iOS Linear project and the relevant PRODUCT/ARCHITECTURE boundaries.
+Source/tests establish implementation; Linear can reopen its design. Do not
 infer three choices, forced/anonymous purchase policy or preferred provider loops
 from existing code. Report only new, regressed or still-unmitigated issues.
 

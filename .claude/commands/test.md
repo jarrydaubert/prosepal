@@ -6,7 +6,7 @@ argument-hint: [scope]
 # /test
 
 Review or implement meaningful tests for the requested scope.
-Read AGENTS.md and docs/BACKLOG.md; use docs/RUNBOOK.md for validation commands.
+Read AGENTS.md and the ProsePal iOS Linear project; use docs/RUNBOOK.md for validation commands.
 
 Before adding a test, name the plausible regression it catches. Prefer observable
 outcomes, injected clocks/clients/persistence, bounded synchronization and
@@ -19,7 +19,7 @@ persistence/rollback/migration/deletion or critical accessible UI wiring.
 Run only relevant categories; live Apple/provider/SQL deployments are separate evidence.
 
 Blocking tests MUST be deterministic and bounded. Fix flaky tests; if narrow
-exclusion is unavoidable, track restoration in BACKLOG. There is no general
+exclusion is unavoidable, track restoration in Linear. There is no general
 flaky-test tag. Do not mask failures with sleeps/retries/weakened assertions.
 
 Report findings by severity, executed commands/results and every omitted gate
