@@ -1,6 +1,8 @@
 # ProsePal — Visual directions
 
-> **★ Decided direction (B ∩ C): `prosepal/`** — *a warm literary writing companion inside a premium modern iOS interface.* The five lettered directions below were the exploration; this is where it landed. Open **`prosepal/index.html`** for the canonical screen kit.
+The [selected exploration](prosepal/README.md) combines the literary notebook
+and glass treatments. See the [visual guide](../readme.md) for how to use these
+references alongside the SwiftUI app.
 
 ## The blend, in one rule
 
@@ -8,7 +10,7 @@
 - **Everything that floats over it is glass.** Nav, dock, refine bar, tone chips, popovers, plan cards — warm-tinted frost, light edge, soft shadow.
 - **Accent** is B's deeper ink-clay. **The wash** behind the glass is warm amber/cream with a whisper of sage — literary and calm, never the techy peach-pink of a generic glass UI.
 
-`prosepal/` is `{ index.html, screens-1.jsx ... screens-4.jsx, README.md }`. Its `.dir-prosepal` block is the production theme — hand the token overrides (`--bg`, `--accent`, the `--glass-*` set, `--canvas-font`, the `--pp-wash`) straight to a SwiftUI theme struct.
+`prosepal/index.html` contains the `.dir-prosepal` web theme and loads the four screen files.
 
 ---
 
@@ -28,9 +30,9 @@ Five distinct visual directions for ProsePal, built on **one shared foundation**
 
 Each archived exploration folder is `{ index.html, screens.jsx }`; the decided `prosepal/` kit uses `{ index.html, screens-1.jsx ... screens-4.jsx, README.md }`. All kits share `../_shared/{frame.jsx, kit.css}` (the phone shell + page chrome). The screens are cosmetic recreations — buttons don't route — meant for **comparison and SwiftUI handoff**, not production logic.
 
-## How theming works (for the developer)
+## How web theming works
 
-The whole point: pick a direction and you mostly change tokens, not components. Example (Direction B):
+The kits share components and override tokens. Example (Direction B):
 
 ```css
 .dir-notebook {
@@ -40,9 +42,3 @@ The whole point: pick a direction and you mostly change tokens, not components. 
   --radius-card: 16px;
 }
 ```
-
-In SwiftUI these map to a single theme struct (a `Color` set + the writing-surface font + corner radius). The component anatomy — capsule buttons, hairline cards, the writing canvas, the draft card with its "voice kept" marker — stays identical across all five.
-
-## Recommendation
-
-**A** and **E** are the safest production bets (A for "premium calm", E for "capable daily driver"). **B** and **D** are the most distinctive and on-brand for "a writing companion, not a chatbot." **C** is the most forward-looking but depends on real material blur. Mix is possible: e.g. ship **A**'s restraint with **B**'s serif writing surface.

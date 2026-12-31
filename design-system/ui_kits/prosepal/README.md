@@ -2,7 +2,8 @@
 
 > *A warm literary writing companion inside a premium modern iOS interface.* This is where ProsePal landed after the five-direction exploration — the blend of **B (Warm literary notebook)** and **C (Premium glassy iOS 26)**.
 
-**Open `index.html`** for the canonical screen kit on a pannable rail: onboarding, writing, result/revise, library/history, account/system, and states.
+Open `index.html` to explore onboarding, writing, revision, history and account screens.
+Product copy, prices, trial offers and privacy claims are illustrative.
 
 ## The blend, in one rule
 
@@ -18,9 +19,10 @@
 - `screens-1.jsx` through `screens-4.jsx` — the screen recreations (cosmetic; built from the `.pp-*` system + the kit classes).
 - Shares `../_shared/frame.jsx` (phone shell) and `../_shared/kit.css`.
 
-## SwiftUI handoff
+## Visual reference
 
-The `.dir-prosepal` block **is** the production theme — translate it directly:
+The `.dir-prosepal` block illustrates these treatments. Check the native app
+for current styling and the [product contract](../../../docs/PRODUCT.md) for scope.
 
 - **Colors** → a theme struct: `--bg` (cream paper), `--surface`, `--accent` ink-clay, `--accent-soft`, separators. Plus the `--glass-*` set for `.ultraThinMaterial`-style surfaces (use SwiftUI `Material` + a warm tint overlay).
 - **Writing surface** → `--canvas-font: New York`, 19px, line-height 34, the ruled-line background, the 3px leading clay rule, opaque.

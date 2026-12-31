@@ -16,7 +16,7 @@ swift build
 
 Open Xcode with `./scripts/run_ios.sh` from the root. If tools cannot parse the
 package, check `xcode-select -p`, `swift --version`, `xcodebuild -version` before
-changing requirements. Do not run the separate X-1 checkpoint by implication.
+changing requirements. A build does not authorise a separate compatibility checkpoint.
 
 ## Validation
 
@@ -130,7 +130,7 @@ MUST NOT use `supabase db push --linked`, remote reset, or inferred targets.
 Approved staging smoke: `./scripts/prosepal-staging-smoke.sh`. It obtains the
 local development secret without printing it; anonymous development needs both
 `GATEWAY_DEV_ALLOW_ANONYMOUS=true` and the separate configured secret. Its current
-response assertions reflect implementation, not approval of the future W-2/W-8 contract.
+response assertions check the current implementation.
 If running behaviour differs from source, download the deployed function to a
 private temporary workdir using explicit `--project-ref llolwgqphwnhbiqewmcq`
 and compare before any approved redeploy. `NXDOMAIN`/`Code=-1003`: check
@@ -156,8 +156,8 @@ xcodebuild -project prosepal-ios/ProsePal.xcodeproj -scheme ProsePal -configurat
 
 5. Inspect bundle identity, HTTPS gateway/Supabase values, public key, Premium
    product inventory/recommendation, target isolation, embedded privacy manifests
-   and privacy report. Verify privileged/development secrets are absent. G-1's
-   missing production Premium configuration is a blocker; do not infer coverage
+   and privacy report. Verify privileged/development secrets are absent.
+   Missing required production Premium configuration blocks release. Do not infer coverage
    from the existing archive validation phase or a green repository preflight.
 6. With explicit approval, upload through Organizer to the existing App Store
    Connect app; install via TestFlight and capture the evidence below. Submission,
@@ -178,7 +178,8 @@ updates/refund/revocation and server ownership/ordering; staging quota/idempoten
 replay/concurrency/cleanup; writing quality per lane; draft preservation/recovery,
 copy/share/save/export; VoiceOver, Dynamic Type, contrast, keyboard/focus, Reduce
 Motion/Transparency and supported widths; every included system surface.
-Reconcile online permission/provenance, actual provider terms, retention/deletion,
+Use the [data lifecycle](ARCHITECTURE.md#data-lifecycle) to reconcile online
+permission/provenance, actual provider terms, retention/deletion,
 public policy/support/EULA and App Store privacy/commercial metadata before promotion.
 Never claim destination/send success from opening/cancelling the share chooser.
 
@@ -191,8 +192,8 @@ to recreate its sources or mutate its services.
 
 The previous production app was rejected for mandatory registration/sign-in
 before subscription purchase and shipped a grey-screen release with missing
-release-time configuration. Preserve these constraints as review evidence for
-G-4/G-1 decisions; they do not settle the reopened purchase-identity design.
+release-time configuration. Preserve these constraints as review evidence when
+assessing purchase identity and archive configuration.
 Use the archived Flutter Git reference for original context, and reassess any
 changed purchase policy against current Apple requirements before implementation.
 
@@ -211,5 +212,6 @@ Approved staging probe: `./scripts/keepalive-staging-smoke.sh`. For direct verif
 Missing secrets: configure the target environment; 401/403: check rotated public
 key; 404: inspect migration application; DNS/timeout/5xx: check project activity.
 Re-run the workflow after an approved fix and check both jobs and scheduled-run
-history; missing runs are not success. Before launch, move live production to a
-non-pausing paid plan and retire this temporary control; see Linear.
+history; missing runs are not success. The current release gate requires moving
+live production to a non-pausing paid plan and retiring this temporary control.
+Any alternative requires explicit approval and verification in Linear.

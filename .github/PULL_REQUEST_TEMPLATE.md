@@ -11,12 +11,15 @@
 
 ## Validation
 
-- [ ] `cd prosepal-ios && swift build` passes
-- [ ] `cd prosepal-ios && swift test --quiet` passes
-- [ ] `cd prosepal-ios && xcodebuild -project ProsePal.xcodeproj -target ProsePal -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build` passes
+Use [RUNBOOK](../docs/RUNBOOK.md#validation) for required checks. Report results
+and explain any omitted checks.
+
+- [ ] Documentation, instructions or scripts changed: diff check, docs validation and native preflight pass
+- [ ] iOS executable changed: Swift build, tests and unsigned simulator build pass
+- [ ] Backend or scripts changed: relevant checks in RUNBOOK pass
 - [ ] Relevant integration/device checks run when behavior changed
 - [ ] For UI changes: simulator/device screenshots reviewed and evidence attached
-- [ ] Docs updated for behavior/process changes
+- [ ] Durable contracts and procedures updated where needed
 - [ ] Commit trailers reviewed (`Co-authored-by` present only when intentional and explicitly approved)
 
 ## Release Notes

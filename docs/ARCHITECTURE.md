@@ -5,9 +5,9 @@ known defects and intended changes; this file records structural boundaries.
 
 ## Application and dependencies
 
-- CURRENT: one SwiftUI iOS app in `prosepal-ios/`, targeting iOS 26, Swift tools
+- The SwiftUI app in `prosepal-ios/` targets iOS 26, Swift tools
   6.2+. Verify exact build constraints in `prosepal-ios/Package.swift` and the
-  Xcode project before changing them. There is no second app or migration underway.
+  Xcode project before changing them.
 - Production uses the existing App Store Connect app and `com.prosepal.prosepal`.
   Staging is internal UAT; target/configuration identities are in RUNBOOK.
 - `Native*` names are historical residue, not evidence of a second implementation.
@@ -63,9 +63,9 @@ are actor-isolated; UI-owned mutations are main-actor isolated.
 - Provider credentials and privileged Supabase clients exist only server-side.
   Database migrations/tests own SQL privileges, entitlement and ledger semantics.
   Local StoreKit access cannot confer server entitlement merely through a UI flag.
-- DO NOT INFER a deployed OpenRouter/provider binding from a compatible endpoint.
-  W-8 reopens provider orchestration/quality machinery; W-2 reopens candidate
-  count. Neither current filters nor fallback loops are preferred future architecture.
+- A compatible endpoint does not establish the deployed provider. Current
+  clients, filters, fallback loops and candidate counts describe implementation.
+  [PRODUCT](PRODUCT.md) defines the outcomes the writing path must support.
 - Inspect owning source/tests for exact routing, refusal, retry and timeout policy;
   do not reproduce it in narrative docs.
 
@@ -79,10 +79,7 @@ are actor-isolated; UI-owned mutations are main-actor isolated.
   mirror collection state into a second model. Views may coordinate modelContext;
   failure/rollback semantics belong in focused, testable persistence functions.
 - Local data is device-owned; account switching must not silently reassign it.
-  Vault erasure, account deletion, sign-out and subscription cancellation remain
-  distinct actions. Inspect their sources and I-2/S-1 for scope/retention defects.
-- In-memory fallback is not durable storage. W-7 owns misleading save success;
-  I-2 owns misleading route/privacy presentation. Do not assume those are fixed.
+  In-memory fallback is not durable storage.
 - Extract only a region materially touched by the task. Feature-private helpers
   stay beside the feature; share components only after real independent consumers.
 - Prefer SwiftUI/Observation, explicit injection and system navigation. New models,
@@ -93,9 +90,25 @@ are actor-isolated; UI-owned mutations are main-actor isolated.
 - Optional system surfaces prepare sanitized input only; the main app owns review,
   writing/account state and sending decisions. Qualify them or omit them from release.
 
+## Data lifecycle
+
+Use these owners to verify disclosure and erasure against the actual build and
+services. Sign-out, vault erasure, account deletion and subscription cancellation
+are distinct. Check partial failures and retained data before claiming deletion.
+
+| Data | Storage and scope to verify |
+|---|---|
+| Active writing | `MomentDraftRecoveryStore` keeps a draft and snapshots in local defaults. Check recovery and pending handoffs separately from saved history, including root reset after confirmed account deletion. |
+| Saved writing and approved memory | `RelationshipVaultLocalDataEraser` clears vault records. Online adjustments can transmit draft text containing memory-derived details even when the memory records stay local. |
+| Exports | [MomentLocalDataExport](../prosepal-ios/Sources/ProsePalUI/Features/Settings/MomentLocalDataExport.swift) manages temporary JSON separately. Check cleanup and distinguish copies shared outside the app. |
+| Online requests | `CarefulRequestKeyStore` owns local retry identity. The [gateway ledger](../supabase/migrations/20260712170634_gateway_request_ledger.sql) stores completed responses for replay. Verify expiry and actual cleanup separately. |
+| Account and purchases | `AuthSessionController` owns local session clearing. Check [delete-user](../supabase/functions/delete-user/index.ts), Apple revocation, purchase event retention and server reconciliation separately. |
+| Update installs | Check legacy preferences and credentials under the shared app identity. Verify what deletion covers before describing its scope. |
+
 ## Historical context
 
-The previous Flutter production app is available at tag
+The SwiftUI app succeeds the Flutter client under the same App Store identity.
+The Flutter production reference is available at tag
 `flutter-prod-freeze-2026-06-25` and branch `legacy/flutter-production-reference`.
 Use Git only when historical behaviour, App Review or update-install context is
 needed. MUST NOT recreate Flutter files on main or treat archived strategy as a spec.
