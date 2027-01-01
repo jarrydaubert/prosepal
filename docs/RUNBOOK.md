@@ -206,6 +206,15 @@ Never supply a service-role key. `KEEPALIVE_PRODUCTION_ENABLED=true` enables
 production participation; otherwise production is neutrally skipped. Changing
 production participation requires explicit approval.
 
+The production Healthchecks.io check uses a 24-hour period and 12-hour grace
+period. Store its private ping URL only in the Actions secret
+`KEEPALIVE_PRODUCTION_HEARTBEAT_URL`. Only the first attempt of a scheduled
+production run sends a heartbeat after HTTP 200 and a valid server timestamp.
+Manual runs, reruns, staging and skipped production calls leave the timer alone.
+Verify the first scheduled receipt in Healthchecks.io. A missing heartbeat
+after 36 hours warrants checking the production RPC step and the heartbeat
+step separately. A delivery failure can follow a successful RPC.
+
 Approved staging probe: `./scripts/keepalive-staging-smoke.sh`. For direct verification,
 `scripts/verify_keepalive.sh` uses `PROSEPAL_KEEPALIVE_URL` and
 `PROSEPAL_KEEPALIVE_ANON_KEY`. A pass is HTTP 200 with a server timestamp.
