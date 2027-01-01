@@ -37,6 +37,7 @@ jobs:
           echo "::notice::Production keepalive is not enabled (repository variable KEEPALIVE_PRODUCTION_ENABLED is absent or not 'true'); skipping neutrally until production activation is approved."
 
       - name: Call keepalive RPC (production)
+        id: production_rpc
         if: matrix.environment == 'production' && vars.KEEPALIVE_PRODUCTION_ENABLED == 'true'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_PRODUCTION_URL }}
@@ -81,6 +82,55 @@ jobs:
           fi
 
           echo "Keepalive succeeded for ${ENVIRONMENT}: HTTP ${http_code}, server timestamp returned."
+
+          # Preserve the RPC's existing acceptance rules. Only a complete
+          # timestamp from HTTP 200 can reset the production monitor.
+          if [[ "$http_code" == 200 ]] && python3 - "$response_file" <<'PY'
+          import json
+          import re
+          import sys
+          from datetime import datetime
+
+          try:
+              with open(sys.argv[1], encoding="utf-8") as response:
+                  value = json.load(response)
+              if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})", value):
+                  sys.exit(1)
+              timestamp = datetime.fromisoformat(value)
+          except (TypeError, ValueError):
+              sys.exit(1)
+          sys.exit(timestamp.utcoffset() is None)
+          PY
+          then
+            echo "verified=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Production response did not qualify for a monitoring heartbeat."
+          fi
+
+      - name: Report scheduled production success
+        if: >-
+          success() && matrix.environment == 'production' &&
+          github.event_name == 'schedule' && github.run_attempt == '1' &&
+          steps.production_rpc.outcome == 'success' && steps.production_rpc.outputs.verified == 'true'
+        env:
+          HEARTBEAT_URL: ${{ secrets.KEEPALIVE_PRODUCTION_HEARTBEAT_URL }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$HEARTBEAT_URL" ]]; then
+            echo "::error::Production heartbeat secret is missing."
+            exit 1
+          fi
+
+          # Healthchecks.io can return HTTP 200 even for a rejected ping.
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+          if ! status="$(curl --silent --proto '=https' --connect-timeout 5 --max-time 15 \
+            --output "$response_file" --write-out '%{http_code}' -- "$HEARTBEAT_URL")" ||
+            [[ "$status" != 200 || "$(cat "$response_file")" != OK ]]; then
+            echo "::error::Production keepalive succeeded but the monitoring heartbeat was not confirmed."
+            exit 1
+          fi
+          echo "Scheduled production heartbeat confirmed."
 
       - name: Call keepalive RPC (staging)
         if: matrix.environment == 'staging'
