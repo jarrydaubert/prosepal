@@ -1,7 +1,12 @@
 # Writing evaluation
 
-Operational review protocol, not a product implementation ledger or runtime
-moderation policy. [ProsePal iOS in Linear](https://linear.app/jgf-projects/project/prosepal-ios-300804eeeb06) owns W-2/Q-1/W-8 scope and candidate count.
+Use this protocol to assess writing quality. [ProsePal iOS in Linear](https://linear.app/jgf-projects/project/prosepal-ios-300804eeeb06)
+owns evaluation scope and candidate decisions.
+
+Assess the full writing experience separately with synthetic tasks. Observe
+whether the writer would use the message, how much explanation and editing
+it took, and whether they recognise their own voice. Keep experience research
+independent of pending blind reviews and their private materials.
 
 ## Run and record
 
@@ -24,6 +29,10 @@ moderation policy. [ProsePal iOS in Linear](https://linear.app/jgf-projects/proj
   rubric version is `3`; preserve its interpretation until intentionally versioned.
 
 ## Offline blind comparison
+
+The capture commands below reproduce the first local comparison. They do not
+select a production model or authorise a new run. Apply the review safeguards
+to every approved comparison.
 
 `Sources/ProsePalEvaluation/BlindWritingEvaluation.swift` reuses the existing
 rubric and scorer. The authored Q02/Q04/Q06/Q16 baseline remains in
@@ -132,12 +141,13 @@ swift run prosepal-writing-eval reveal /private/path/batch-01/review.json /priva
 | Useful choice | Distinct angles with the same facts / synonyms, weak filler or changed facts for variety |
 
 Judge ordinary names/phrases in context; mentioning a person named Claude or a
-model railway is not implementation leakage. W-8 owns defective runtime regexes.
+model railway is not implementation leakage.
 
 ## Synthetic scenario corpus
 
-All names/details are invented. Extend for W-8's ordinary-language false positives
-and meta-leakage examples; do not use generic intelligence benchmarks.
+All names/details are invented. Preserve the corpus for matched comparisons.
+Use separately approved cases for ordinary-language false positives and
+meta-leakage examples. Do not use generic intelligence benchmarks.
 
 | ID | Occasion / relationship / mode / tone / length | Input and focus |
 |---|---|---|

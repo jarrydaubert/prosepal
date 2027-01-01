@@ -20,8 +20,8 @@ xcconfig → Info.plist. Run environments MUST NOT be assumed to configure an ar
 
 `SUPABASE_URL`/`SUPABASE_ANON_KEY` are accepted local aliases; prefer the app-facing
 `PROSEPAL_` names. A project ref alone is not a publishable key. Validate effective
-Release settings and archive contents; G-1 owns missing production Premium configuration.
-Product inventory: `com.prosepal.pro.yearly`, `com.prosepal.pro.monthly`,
+Release settings and archive contents against the approved inventory.
+Existing product identifiers include `com.prosepal.pro.yearly`, `com.prosepal.pro.monthly`,
 `com.prosepal.pro.weekly`. Verify App Store Connect availability separately.
 
 ## Local-only secret
@@ -46,8 +46,8 @@ separate. Credentials/reconciliation secrets/signed payloads MUST NOT enter logs
 | App Store Server API/reconciliation | `APP_STORE_SERVER_API_KEY_ID`, `APP_STORE_SERVER_API_ISSUER_ID`, `APP_STORE_SERVER_API_PRIVATE_KEY`, `APP_STORE_RECONCILE_SECRET` |
 | Feedback | `RESEND_API_KEY`, `FEEDBACK_TO_EMAIL`, `FEEDBACK_FROM_EMAIL` |
 
-Provider keys describe current implementation, not a settled provider/fallback
-architecture; W-8 owns that decision. Configurable endpoints do not prove deployment.
+Provider keys describe current implementation. Verify the deployed provider
+and its terms separately from endpoint compatibility.
 `APPLE_CLIENT_ID` must match the target's approved Apple identity. Production JWS
 verification requires the numeric App Apple ID where the verifier expects it.
 
